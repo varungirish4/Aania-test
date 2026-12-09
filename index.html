@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Before you open your gifts</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎂</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --wine: #780000;
+    --red: #c1121f;
+    --cream: #fdf0d5;
+    --navy: #003049;
+    --sky: #669bbc;
+    --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --text: "Newsreader", Georgia, "Times New Roman", serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--navy);
+    color: var(--cream);
+    font-family: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    position: fixed;
+    inset: 0;
+    display: none;
+    overflow-y: auto;
+    padding: max(clamp(1.5rem, 5vw, 4rem), env(safe-area-inset-top)) clamp(1.5rem, 5vw, 4rem) max(clamp(1.5rem, 5vw, 4rem), env(safe-area-inset-bottom));
+  }
+  .page.active { display: flex; }
+  .inner { margin: auto 0; width: 100%; }
+
+  button { font: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--sky); outline-offset: 4px; }
+
+  /* ---------- Page 1 ---------- */
+  #p1 { background: var(--navy); overflow: hidden; }
+  #p1 .inner { max-width: 1100px; margin-inline: auto; }
+
+  h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(2.6rem, 8.5vw, 6.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin: 0;
+    max-width: 12em;
+    text-wrap: balance;
+    color: var(--cream);
+  }
+
+  .choices { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: clamp(2rem, 6vw, 3.5rem); }
+  .slot { display: inline-block; }
+
+  .choice {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(1.25rem, 3vw, 1.6rem);
+    padding: 0.9em 2em;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    position: relative;
+    z-index: 5;
+  }
+  #yes {
+    background: var(--red);
+    color: var(--cream);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+  #yes:hover { background: #d8202e; transform: translateY(-3px); }
+  #no {
+    background: transparent;
+    color: var(--sky);
+    border-color: var(--sky);
+    transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.25);
+  }
+  .hint {
+    margin: 1.75rem 0 0;
+    min-height: 1.6em;
+    color: var(--sky);
+    font-style: italic;
+    font-size: 1.25rem;
+  }
+
+  /* ---------- Page 2 ---------- */
+  #p2 { background: var(--wine); }
+  .p2-grid {
+    max-width: 1100px;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(1.5rem, 5vw, 5rem);
+    align-items: start;
+  }
+  .big21 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(6rem, 24vw, 17rem);
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+    margin: 0;
+    color: var(--cream);
+    text-shadow: 0.045em 0.045em 0 var(--red);
+    opacity: 0;
+    transform: scale(0.55) rotate(-6deg);
+    transform-origin: 0 100%;
+  }
+  .big21.in {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.4s ease, transform 0.9s cubic-bezier(0.2, 1.3, 0.3, 1);
+  }
+
+  .message { max-width: 34em; }
+  .message p { margin: 0 0 1.1em; font-size: clamp(1.2rem, 2.4vw, 1.75rem); line-height: 1.5; }
+  .message p.lead {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(1.9rem, 4.4vw, 3.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .message p.sign { font-style: italic; color: var(--sky); margin-bottom: 0; }
+
+  .w {
+    display: inline-block;
+    opacity: 0;
+    filter: blur(7px);
+    transform: translateY(0.35em);
+    transition: opacity 0.55s ease, filter 0.55s ease, transform 0.55s ease;
+  }
+  .w.in { opacity: 1; filter: none; transform: none; }
+
+  #explain {
+    margin-top: 2.25rem;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.6s ease, transform 0.6s ease, background-color 0.2s ease;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.35rem;
+    padding: 0.85em 2.2em;
+    border-radius: 999px;
+    border: 0;
+    background: var(--cream);
+    color: var(--wine);
+  }
+  #explain.show { visibility: visible; opacity: 1; transform: none; }
+  #explain:hover { background: #fff7e4; }
+
+  /* ---------- Page 3 ---------- */
+  #p3 { background: var(--cream); }
+  .card {
+    max-width: 640px;
+    margin: auto;
+    background: var(--navy);
+    color: var(--cream);
+    padding: clamp(1.75rem, 5vw, 3rem);
+    border-radius: 10px;
+    box-shadow: 10px 10px 0 var(--red);
+  }
+  .card h2 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(1.9rem, 5vw, 2.8rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin: 0 0 1.5rem;
+  }
+  .card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6rem; }
+  .card li {
+    position: relative;
+    padding-left: 1.9rem;
+    font-size: clamp(1.15rem, 2.3vw, 1.35rem);
+    line-height: 1.5;
+  }
+  .card li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: var(--sky);
+  }
+  .card li strong {
+    display: block;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.2em;
+    color: var(--cream);
+    margin-bottom: 0.15em;
+  }
+  .card li span { color: #dfe9ef; }
+
+  /* ---------- Colour wipe between pages ---------- */
+  #wipe { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
+  #wipe .layer {
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%;
+    height: 130%;
+    border-radius: 50% 50% 0 0 / 11% 11% 0 0;
+    transform: translateY(77%);
+    will-change: transform;
+  }
+
+  @media (max-width: 640px) {
+    .p2-grid { grid-template-columns: 1fr; }
+    .big21 { transform-origin: 0 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .w, .big21, #explain { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== PAGE 1 ===== -->
+<main class="page active" id="p1">
+  <div class="inner">
+    <h1 id="question" tabindex="-1">Remind me, how many years older than me are you?</h1>
+    <div class="choices">
+      <div class="slot"><button class="choice" id="no" type="button">1 year</button></div>
+      <div class="slot"><button class="choice" id="yes" type="button">2 years</button></div>
+    </div>
+    <p class="hint" id="hint"></p>
+  </div>
+</main>
+
+<!-- ===== PAGE 2 ===== -->
+<main class="page" id="p2">
+  <div class="inner">
+    <div class="p2-grid">
+      <p class="big21" id="big21">21</p>
+      <div>
+        <div class="message" id="message" tabindex="-1"></div>
+        <button id="explain" type="button">lemme explain here.</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ===== PAGE 3 ===== -->
+<main class="page" id="p3">
+  <section class="card" aria-labelledby="p3title">
+    <h2 id="p3title" tabindex="-1">Open the gifts in this order</h2>
+    <!-- EDIT THE THREE STEPS BELOW -->
+    <ul>
+      <li>
+        <strong>BOX NO.1</strong>
+        <span>I told you you how the saying goes,</span>
+        <span>"Be careful what you wish for"</span>
+        <span>Why? Because it may just come true...</span>
+      </li>
+      <li>
+        <strong>BOX NO.2</strong>
+        <span>I'm assuming that you are dying with laughter by now. Because I AM the funny one :&rpar;</span>
+        <span>This is just something I thought you would like and can use &lpar; please dont replace me with the minifigure &rpar;</span>
+        <span>I know you like your bracelet stacks, and I think it really suits. </span>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<div id="wipe" aria-hidden="true"></div>
+
+<script>
+/* ============================================================
+   EDIT THIS BLOCK: your friend's name, your name, and the message.
+   Each string in "paragraphs" is one paragraph.
+   ============================================================ */
+const CONFIG = {
+  friend: "Aania",
+  me: ["Love","Varun"],
+  paragraphs: [
+    "HAPPY HAPPY BIRTHDAY!!",
+    "Twenty-first birthday, it's a big one. You're a proper Aunty now, old lady.",
+    "I thought, you know what, might as well do a little extra this time, put my CS skills to use.",
+    "I promise it will get better though, this is pretty basic",
+    "Anyways, I hope you have a great day and an even better year ahead!",
+    "Before you open anything, press the button below. I want you to open the gifts in a specific order."
+  ]
+};
+
+/* ---------------- helpers ---------------- */
+const $ = (id) => document.getElementById(id);
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const p1 = $("p1"), p2 = $("p2"), p3 = $("p3");
+const yes = $("yes"), no = $("no"), hint = $("hint"), question = $("question");
+
+/* Colour wipe: layers rise one after another, then the new page appears
+   underneath the final layer (same colour), so there is no flash. */
+async function wipeTo(fromPage, toPage, colors) {
+  if (!reduceMotion) {
+    const host = $("wipe");
+    host.innerHTML = "";
+    const anims = colors.map((c, i) => {
+      const layer = document.createElement("div");
+      layer.className = "layer";
+      layer.style.background = c;
+      host.appendChild(layer);
+      return layer.animate(
+        [{ transform: "translateY(77%)" }, { transform: "translateY(-10%)" }],
+        { duration: 900, delay: i * 170, easing: "cubic-bezier(0.7, 0, 0.2, 1)", fill: "both" }
+      ).finished;
+    });
+    await Promise.all(anims);
+  }
+  fromPage.classList.remove("active");
+  toPage.classList.add("active");
+  toPage.scrollTop = 0;
+  $("wipe").innerHTML = "";
+}
+
+/* ---------------- Page 1: the button that runs away ---------------- */
+const taunts = [
+  { at: 1, text: "The button seems to be shy Aania." },
+  { at: 4, text: "Do the maths again Princess." },
+  { at: 7, text: "You are not going to catch it." },
+  { at: 10, text: "You may be a lil too slow for this" }
+];
+let dodges = 0;
+
+function dodge(px, py) {
+  const slot = no.parentElement;
+  const home = slot.getBoundingClientRect();
+  const w = home.width, h = home.height, m = 16;
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const pad = 24;
+  const avoid = [yes, question, hint].map((el) => {
+    const r = el.getBoundingClientRect();
+    return { l: r.left - pad, r: r.right + pad, t: r.top - pad, b: r.bottom + pad };
+  });
+
+  let best = null, bestScore = -Infinity;
+  for (let i = 0; i < 90; i++) {
+    const left = m + Math.random() * Math.max(vw - w - 2 * m, 0);
+    const top = m + Math.random() * Math.max(vh - h - 2 * m, 0);
+    const d = Math.hypot(left + w / 2 - px, top + h / 2 - py);
+    const hits = avoid.filter((a) => left < a.r && left + w > a.l && top < a.b && top + h > a.t).length;
+    const score = d - hits * 1000;
+    if (score > bestScore) { bestScore = score; best = { left, top }; }
+    if (hits === 0 && d >= 260) break;
+  }
+  no.style.transform = `translate(${best.left - home.left}px, ${best.top - home.top}px)`;
+
+  dodges++;
+  const t = [...taunts].reverse().find((x) => dodges >= x.at);
+  if (t) hint.textContent = t.text;
+}
+
+document.addEventListener("pointermove", (e) => {
+  if (!p1.classList.contains("active") || e.pointerType === "touch") return;
+  const r = no.getBoundingClientRect();
+  const dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right);
+  const dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom);
+  if (Math.hypot(dx, dy) < 110) dodge(e.clientX, e.clientY);
+});
+no.addEventListener("pointerdown", (e) => { e.preventDefault(); dodge(e.clientX, e.clientY); });
+no.addEventListener("click", (e) => {
+  e.preventDefault();
+  const r = no.getBoundingClientRect();
+  dodge(r.left + r.width / 2, r.top + r.height / 2);
+});
+no.addEventListener("focus", () => {          // keyboard users can't catch it either
+  const r = no.getBoundingClientRect();
+  dodge(r.left + r.width / 2, r.top + r.height / 2);
+  yes.focus();
+});
+window.addEventListener("resize", () => { no.style.transform = ""; });
+
+/* ---------------- Page 2: wipe, then the message ---------------- */
+const message = $("message");
+const explain = $("explain");
+const big21 = $("big21");
+let words = [], wi = 0, timer = null, revealDone = false;
+
+function buildMessage() {
+  message.innerHTML = "";
+  const paras = [
+    { text: `Happy 21st, ${CONFIG.friend}.`, cls: "lead" },
+    ...CONFIG.paragraphs.map((t) => ({ text: t, cls: "" })),
+    { text: `${CONFIG.me}`, cls: "sign" }
+  ];
+  paras.forEach(({ text, cls }) => {
+    const p = document.createElement("p");
+    if (cls) p.className = cls;
+    text.split(" ").forEach((word, i, arr) => {
+      const s = document.createElement("span");
+      s.className = "w";
+      s.textContent = word;
+      p.appendChild(s);
+      if (i < arr.length - 1) p.appendChild(document.createTextNode(" "));
+    });
+    message.appendChild(p);
+  });
+  words = [...message.querySelectorAll(".w")];
+}
+
+function finishReveal() {
+  clearTimeout(timer);
+  revealDone = true;
+  words.forEach((w) => w.classList.add("in"));
+  big21.classList.add("in");
+  explain.classList.add("show");
+  explain.focus({ preventScroll: true });
+}
+
+function stepReveal() {
+  if (wi >= words.length) { finishReveal(); return; }
+  const w = words[wi++];
+  w.classList.add("in");
+  timer = setTimeout(stepReveal, /[.,!?]$/.test(w.textContent) ? 280 : 60);
+}
+
+async function startPage2() {
+  buildMessage();
+  revealDone = false; wi = 0;
+  await wipeTo(p1, p2, ["#669bbc", "#fdf0d5", "#c1121f", "#780000"]);
+  if (reduceMotion) { finishReveal(); return; }
+  requestAnimationFrame(() => big21.classList.add("in"));
+  timer = setTimeout(stepReveal, 1100);
+}
+
+yes.addEventListener("click", startPage2, { once: true });
+
+// Tap anywhere on page 2 to skip the typing effect
+p2.addEventListener("click", (e) => { if (!revealDone && e.target !== explain) finishReveal(); });
+
+/* ---------------- Page 3 ---------------- */
+explain.addEventListener("click", async () => {
+  await wipeTo(p2, p3, ["#669bbc", "#c1121f", "#003049", "#fdf0d5"]);
+  $("p3title").focus({ preventScroll: true });
+}, { once: true });
+</script>
+</body>
+</html>
