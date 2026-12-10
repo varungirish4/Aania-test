@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Before you open your gifts</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎂</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --wine: #780000;
+    --red: #c1121f;
+    --cream: #fdf0d5;
+    --navy: #003049;
+    --sky: #669bbc;
+    --display: "Playfair Display", "Times New Roman", Times, serif;
+    --text: "Newsreader", Georgia, "Times New Roman", serif;
+    --hand: "Newsreader", "Times New Roman", Times, serif;
+    --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .47  0 0 0 0 .1  0 0 0 0 .05  0 0 0 .1 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--navy);
+    color: var(--cream);
+    font-family: var(--text);
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: lining-nums;
+    overflow: hidden;
+  }
+
+  .page {
+    position: fixed;
+    inset: 0;
+    display: none;
+    overflow-x: hidden;
+    overflow-y: auto;
+    backface-visibility: hidden;
+    padding: max(clamp(1.5rem, 5vw, 4rem), env(safe-area-inset-top)) clamp(1.5rem, 5vw, 4rem) max(clamp(1.5rem, 5vw, 4rem), env(safe-area-inset-bottom));
+  }
+  .page.active { display: flex; }
+  .inner { margin: auto 0; width: 100%; }
+
+  button { font: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--sky); outline-offset: 4px; }
+
+  .hand { font-family: var(--hand); font-weight: 400; font-style: italic; }
+
+  /* =========================================================
+     PAGE 1: the question (unchanged)
+     ========================================================= */
+  #p1 { background: var(--navy); overflow: hidden; }
+  #p1 .inner { max-width: 1100px; margin-inline: auto; }
+
+  h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 8.5vw, 6.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin: 0;
+    max-width: 12em;
+    text-wrap: balance;
+    color: var(--cream);
+  }
+
+  .choices { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: clamp(2rem, 6vw, 3.5rem); }
+  .slot { display: inline-block; }
+
+  .choice {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(1.25rem, 3vw, 1.6rem);
+    padding: 0.9em 2em;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    position: relative;
+    z-index: 5;
+  }
+  #yes {
+    background: var(--red);
+    color: var(--cream);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+  #yes:hover { background: #d8202e; transform: translateY(-3px); }
+  #no {
+    background: transparent;
+    color: var(--sky);
+    border-color: var(--sky);
+    transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.25);
+  }
+  .hint {
+    margin: 1.75rem 0 0;
+    min-height: 1.6em;
+    color: var(--sky);
+    font-style: italic;
+    font-size: 1.25rem;
+  }
+
+  /* =========================================================
+     PAGE 2: the letter
+     ========================================================= */
+  #p2 {
+    background: radial-gradient(ellipse at 50% 28%, #8d0808 0%, var(--wine) 52%, #560000 100%);
+  }
+
+  .letter {
+    position: relative;
+    width: 100%;
+    max-width: 860px;
+    margin-inline: auto;
+    opacity: 0;
+    filter: drop-shadow(0 22px 26px rgba(25, 0, 0, 0.5));
+  }
+
+  .paper {
+    position: relative;
+    background-color: var(--cream);
+    background-image: var(--grain);
+    border-radius: 3px;
+    color: var(--wine);
+    padding: clamp(2rem, 5.5vw, 3.75rem) clamp(1.5rem, 5.5vw, 4rem) clamp(2rem, 5vw, 3rem);
+  }
+  /* stationery frame */
+  .paper::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 1px solid rgba(120, 0, 0, 0.22);
+    pointer-events: none;
+  }
+  /* old fold marks */
+  .creases {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.55;
+    background:
+      linear-gradient(to bottom, transparent calc(33.33% - 16px), rgba(120,0,0,0.05) calc(33.33% - 1px), rgba(255,255,255,0.55) 33.33%, rgba(120,0,0,0.07) calc(33.33% + 2px), transparent calc(33.33% + 18px)),
+      linear-gradient(to bottom, transparent calc(66.66% - 16px), rgba(120,0,0,0.05) calc(66.66% - 1px), rgba(255,255,255,0.55) 66.66%, rgba(120,0,0,0.07) calc(66.66% + 2px), transparent calc(66.66% + 18px));
+  }
+
+  .bookmark {
+    position: absolute;
+    width: clamp(30px, 5vw, 40px);
+    z-index: 3;
+    filter: drop-shadow(2px 3px 3px rgba(60, 0, 0, 0.3));
+  }
+  .paper .bookmark { top: 0; right: clamp(1rem, 4vw, 2.25rem); }
+
+  .letter-head {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.5rem clamp(1rem, 3vw, 2rem);
+    margin-bottom: clamp(1.25rem, 3vw, 2rem);
+    padding-right: clamp(1.5rem, 5vw, 3rem);
+  }
+  .big21 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(5.5rem, 17vw, 10rem);
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+    margin: 0;
+    color: var(--wine);
+    text-shadow: 0.045em 0.045em 0 var(--red);
+    opacity: 0;
+    transform: scale(0.55) rotate(-6deg);
+    transform-origin: 0 100%;
+  }
+  .big21.in {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.4s ease, transform 0.9s cubic-bezier(0.2, 1.3, 0.3, 1);
+  }
+  .lead {
+    flex: 1 1 13rem;
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.8rem, 4.4vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--wine);
+  }
+
+  .letter-photo { --rot: 4deg; margin: 0.5rem 0 0 auto; width: clamp(112px, 22vw, 170px); }
+  .letter-photo[hidden] { display: none; }
+
+  .message { max-width: 34em; position: relative; }
+  .message p {
+    margin: 0 0 1.1em;
+    font-size: clamp(1.15rem, 2.3vw, 1.5rem);
+    line-height: 1.6;
+  }
+  .message p.sign {
+    font-family: var(--hand);
+    font-weight: 500;
+    font-style: italic;
+    font-size: clamp(1.6rem, 3.4vw, 2.1rem);
+    line-height: 1.15;
+    color: var(--navy);
+    margin: 1.4rem 0 0;
+    transform: rotate(-2deg);
+    transform-origin: 0 50%;
+  }
+
+  .w {
+    display: inline-block;
+    opacity: 0;
+    filter: blur(7px);
+    transform: translateY(0.35em);
+    transition: opacity 0.55s ease, filter 0.55s ease, transform 0.55s ease;
+    position: relative;
+  }
+  .w.in { opacity: 1; filter: none; transform: none; }
+
+  /* handwritten annotations */
+  .noted {
+    cursor: pointer;
+    text-decoration: underline wavy var(--red) 1.5px;
+    text-underline-offset: 6px;
+  }
+  .note {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    z-index: 6;
+    width: max-content;
+    max-width: min(15rem, 70vw);
+    padding: 0.35rem 0.75rem 0.4rem;
+    background: #fffaf0;
+    border: 1px solid rgba(0, 48, 73, 0.2);
+    box-shadow: 0 5px 12px rgba(60, 0, 0, 0.22);
+    font-family: var(--hand);
+    font-weight: 500;
+    font-style: italic;
+    font-size: 1.15rem;
+    line-height: 1.2;
+    text-align: center;
+    color: var(--navy);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(calc(-50% + var(--dx, 0px))) rotate(-2deg) scale(0.92);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .noted.open .note,
+  .noted:focus-visible .note { opacity: 1; transform: translateX(calc(-50% + var(--dx, 0px))) rotate(-2deg) scale(1); }
+  @media (hover: hover) {
+    .noted:hover .note { opacity: 1; transform: translateX(calc(-50% + var(--dx, 0px))) rotate(-2deg) scale(1); }
+  }
+
+  /* wax seal */
+  .seal-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    margin-top: clamp(1.75rem, 4vw, 2.5rem);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .seal-row.show { visibility: visible; opacity: 1; transform: none; }
+  .seal-hint { flex: 1 1 12rem; margin: 0; font-size: 1.1rem; line-height: 1.2; color: var(--navy); }
+  .seal-wrap { display: flex; align-items: center; gap: 0.5rem; margin-left: auto; }
+  .seal-cap { font-size: clamp(1.2rem, 2.4vw, 1.5rem); line-height: 1.1; color: var(--navy); transform: rotate(-3deg); margin: 0; }
+  .seal-arrow { width: 38px; height: 22px; flex: none; }
+
+  .seal {
+    position: relative;
+    isolation: isolate;
+    width: 112px;
+    height: 112px;
+    border: 0;
+    padding: 0;
+    border-radius: 47% 53% 50% 50% / 52% 46% 54% 48%;
+    background: radial-gradient(circle at 34% 28%, #e23a46 0%, var(--red) 42%, #8f0d16 100%);
+    box-shadow: 0 8px 14px rgba(60, 0, 0, 0.4), inset 0 -4px 8px rgba(80, 0, 0, 0.45), inset 0 3px 6px rgba(255, 255, 255, 0.25);
+    color: rgba(253, 240, 213, 0.95);
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 0.86rem;
+    letter-spacing: 0.14em;
+    text-shadow: 0 1px 0 rgba(60, 0, 0, 0.55), 0 -1px 0 rgba(255, 255, 255, 0.15);
+    transition: transform 0.2s ease;
+  }
+  .seal::before {                       /* lumpy outer rim */
+    content: "";
+    position: absolute;
+    inset: -6px;
+    z-index: -1;
+    border-radius: 55% 45% 48% 52% / 46% 54% 46% 54%;
+    background: radial-gradient(circle at 60% 70%, #a50f1b, #7a0a12);
+    box-shadow: 0 2px 6px rgba(60, 0, 0, 0.3);
+  }
+  .seal::after {                        /* pressed ring */
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border-radius: 50%;
+    border: 2px solid rgba(253, 240, 213, 0.38);
+    box-shadow: inset 0 1px 3px rgba(60, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+  .seal span { position: relative; z-index: 1; }
+  .seal:hover { transform: translateY(-2px) rotate(-4deg); }
+  .seal:active { transform: scale(0.96); }
+
+  /* ribbon tying the folded letter */
+  .band {
+    position: absolute;
+    left: 50%;
+    width: clamp(42px, 8vw, 64px);
+    margin-left: calc(clamp(42px, 8vw, 64px) / -2);
+    height: 140px;
+    z-index: 8;
+    display: none;
+    background: linear-gradient(90deg, #9a0f1a, var(--red) 30%, #dc2634 50%, var(--red) 70%, #9a0f1a);
+    box-shadow: 0 0 0 1px rgba(60, 0, 0, 0.25);
+  }
+  .band::before {
+    content: "";
+    position: absolute;
+    inset: 0 8px;
+    border-left: 1px dashed rgba(253, 240, 213, 0.55);
+    border-right: 1px dashed rgba(253, 240, 213, 0.55);
+  }
+
+  .band { cursor: grab; touch-action: none; }
+  .band:active { cursor: grabbing; }
+  #p2.waiting { touch-action: none; overscroll-behavior: contain; }
+  .open-prompt {
+    position: absolute;
+    left: 50%;
+    z-index: 9;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    transform: translateX(-50%);
+    color: var(--cream);
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .open-prompt p {
+    margin: 0;
+    font-family: var(--hand);
+    font-style: italic;
+    font-size: clamp(1.2rem, 3vw, 1.5rem);
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .open-prompt svg { width: 26px; height: 30px; animation: nudge 1.6s ease-in-out infinite; }
+  @keyframes nudge { 0%, 100% { transform: translateY(0); opacity: 0.6; } 50% { transform: translateY(-9px); opacity: 1; } }
+
+  /* =========================================================
+     Shared: polaroid plates (gift pages + letter photo)
+     ========================================================= */
+  .plate {
+    --rot: -3deg;
+    position: relative;
+    margin: 0;
+    width: min(100%, 320px);
+    padding: 12px 12px 0;
+    background: #fffaf0;
+    box-shadow: 0 12px 26px rgba(60, 0, 0, 0.28), 0 1px 2px rgba(60, 0, 0, 0.35);
+    transform: rotate(var(--rot));
+  }
+  .plate .frame { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #f3e3bf; }
+  .plate .frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .plate .frame .art { display: none; position: absolute; inset: 0; width: 100%; height: 100%; }
+  .plate .frame.empty img { display: none; }
+  .plate .frame.empty .art { display: block; }
+  .plate figcaption {
+    padding: 0.4rem 0.25rem 0.7rem;
+    min-height: 2.8rem;
+    text-align: center;
+    font-size: 1.25rem;
+    line-height: 1.15;
+    color: var(--navy);
+  }
+  .tape {
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    width: 86px;
+    height: 27px;
+    margin-left: -43px;
+    background: rgba(102, 155, 188, 0.55);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+    transform: rotate(-4deg);
+    z-index: 2;
+  }
+  .tape.right { left: auto; right: -22px; top: 12px; margin: 0; transform: rotate(38deg); width: 70px; }
+
+  /* =========================================================
+     Pages 3 and 4: gift chapters
+     ========================================================= */
+  .page.gift {
+    background-color: var(--cream);
+    background-image: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(120, 0, 0, 0.09) 100%), var(--grain);
+    color: var(--wine);
+    padding-top: max(clamp(3rem, 7vw, 5rem), env(safe-area-inset-top));
+  }
+  .gift .inner { position: relative; z-index: 1; max-width: 1040px; margin-inline: auto; }
+
+  .numeral {
+    position: absolute;
+    z-index: 0;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(14rem, 38vw, 30rem);
+    line-height: 0.8;
+    color: var(--wine);
+    opacity: 0.05;
+    user-select: none;
+    pointer-events: none;
+  }
+  .g-a .numeral { top: 1.5rem; right: -1rem; }
+  .g-b .numeral { bottom: 0; left: -1rem; }
+
+  .chapter {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 0 clamp(1.5rem, 3.5vw, 2.25rem);
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.24em;
+    color: var(--red);
+  }
+  .chapter .rule { flex: 0 0 clamp(2.5rem, 8vw, 5rem); height: 2px; background: var(--red); }
+  .g-b .chapter { justify-content: flex-end; }
+
+  .gift .grid {
+    display: grid;
+    grid-template-columns: minmax(220px, 340px) minmax(0, 1fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: center;
+  }
+  .g-b .grid { grid-template-columns: minmax(0, 1fr) minmax(220px, 340px); }
+
+  .gift .title {
+    margin: 0 0 0.45em;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(2.8rem, 8vw, 5.5rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--wine);
+  }
+  .gift .title:focus { outline: none; }
+
+  /* Chapter I text area: margin rule */
+  .note-a { border-left: 3px solid var(--red); padding-left: clamp(1rem, 3vw, 1.75rem); }
+  .note-a p {
+    margin: 0 0 1em;
+    font-size: clamp(1.2rem, 2.3vw, 1.45rem);
+    line-height: 1.65;
+  }
+  .note-a blockquote {
+    margin: 0.2em 0 0.8em;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(1.7rem, 4vw, 2.6rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--red);
+  }
+  .note-a > :last-child { margin-bottom: 0; }
+  .cue {
+    margin: 1.75rem 0 0;
+    padding: 0.85rem 1.1rem;
+    border: 1.5px dashed var(--red);
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.1vw, 1.3rem);
+    line-height: 1.5;
+    color: var(--navy);
+    transform: rotate(-0.6deg);
+  }
+
+  /* Chapter II text area: ruled notebook page */
+  .note-b {
+    position: relative;
+    padding: 0 1.25rem 0 3.4rem;
+    background-color: #fffaf0;
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(2.1rem - 1px), rgba(102, 155, 188, 0.55) calc(2.1rem - 1px), rgba(102, 155, 188, 0.55) 2.1rem);
+    border: 1px solid rgba(0, 48, 73, 0.14);
+    box-shadow: 0 10px 22px rgba(60, 0, 0, 0.16);
+    transform: rotate(-0.6deg);
+    color: var(--navy);
+  }
+  .note-b::before {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 2.4rem;
+    width: 2px;
+    background: rgba(193, 18, 31, 0.55);
+  }
+  .note-b p {
+    margin: 0 0 2.1rem;
+    font-size: clamp(1.1rem, 2.1vw, 1.3rem);
+    line-height: 2.1rem;
+  }
+  .note-b > :last-child { margin-bottom: 0; }
+
+  /* ribbon motifs */
+  .gift .bookmark { top: 0; width: clamp(40px, 6vw, 58px); }
+  .g-a .bookmark { right: clamp(1.25rem, 7vw, 5rem); }
+
+  .bow { position: absolute; top: -34px; left: 50%; width: 104px; margin-left: -52px; z-index: 3; filter: drop-shadow(0 3px 3px rgba(60, 0, 0, 0.3)); }
+  .strand { position: absolute; top: 0; bottom: 18%; right: -2px; width: 14px; z-index: 1; background: linear-gradient(90deg, #9a0f1a, var(--red) 50%, #9a0f1a); }
+
+  .plate-a { --rot: -3.5deg; }
+  .plate-b { --rot: 2.5deg; justify-self: end; }
+
+  /* ribbon button */
+  .nav { display: flex; justify-content: flex-end; margin-top: clamp(2rem, 5vw, 3.5rem); }
+  .ribbon-btn {
+    position: relative;
+    isolation: isolate;
+    min-height: 54px;
+    padding: 1em 3.4em 1em 2.3em;
+    border: 0;
+    background: transparent;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: 0.16em;
+    color: var(--cream);
+    transition: transform 0.2s ease;
+  }
+  .ribbon-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--red);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 20px) 50%, 100% 100%, 0 100%);
+    transition: background-color 0.2s ease;
+  }
+  .ribbon-btn:hover { transform: translateX(4px); }
+  .ribbon-btn:hover::before { background: #d8202e; }
+  .ribbon-btn:focus-visible { outline-color: var(--navy); }
+
+  /* page entrance, played while the previous page is turning away */
+  @keyframes drop { from { transform: translateY(-105%); } to { transform: none; } }
+  @keyframes settle { from { opacity: 0; transform: translateY(26px) rotate(calc(var(--rot) + 6deg)); } to { opacity: 1; transform: rotate(var(--rot)); } }
+  @keyframes rise { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes inkin { from { opacity: 0; filter: blur(8px); } to { opacity: 1; filter: none; } }
+  @keyframes bar { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+  .gift.live .bookmark { animation: drop 1s 0.9s cubic-bezier(0.2, 1.15, 0.3, 1) both; }
+  .gift.live .plate { animation: settle 1s 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+  .gift.live .bow { animation: rise 0.8s 1.5s ease both; }
+  .gift.live .copy { animation: rise 0.9s 0.9s ease both; }
+
+  /* =========================================================
+     Final screen
+     ========================================================= */
+  .page.end {
+    background-color: var(--cream);
+    background-image: radial-gradient(ellipse at 50% 45%, transparent 50%, rgba(120, 0, 0, 0.12) 100%), var(--grain);
+    color: var(--navy);
+    padding: max(14vh, 5rem) 1.5rem;
+  }
+  .end .bar {
+    position: fixed;
+    left: 0; right: 0;
+    height: clamp(44px, 8vh, 84px);
+    background: var(--wine);
+    z-index: 3;
+  }
+  .end .bar.top { top: 0; transform-origin: top; }
+  .end .bar.bottom { bottom: 0; transform-origin: bottom; }
+  .end-ribbon { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  .end-ribbon path { fill: none; stroke: var(--red); stroke-width: 16; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .end .inner { position: relative; z-index: 1; max-width: 760px; margin-inline: auto; text-align: center; }
+  .end .inner p { margin: 0; text-wrap: balance; }
+  .end .l1, .end .l2 { font-size: clamp(1.7rem, 4.6vw, 2.6rem); line-height: 1.2; color: var(--navy); }
+  .end .l2 { margin-top: 0.3em; }
+  .end .l3 { margin-top: 0.7em !important; font-size: clamp(2.3rem, 7vw, 4.2rem); line-height: 1.1; font-weight: 500; color: var(--wine); }
+  .end .sign { margin-top: 1.8rem !important; font-size: clamp(1.5rem, 3.4vw, 2rem); line-height: 1.15; color: var(--navy); }
+
+  .end .l1, .end .l2, .end .l3, .end .sign { opacity: 0; }
+  .end.live .bar { animation: bar 1s 0.9s cubic-bezier(0.6, 0, 0.2, 1) both; }
+  .end.live .end-ribbon path { animation: draw 5.5s 1.4s ease-in-out forwards; }
+  .end.live .l1 { animation: inkin 1.6s 1.8s ease forwards; }
+  .end.live .l2 { animation: inkin 1.6s 3.9s ease forwards; }
+  .end.live .l3 { animation: inkin 2s 6.2s ease forwards; }
+  .end.live .sign { animation: inkin 1.6s 8.8s ease forwards; }
+
+  /* shadow thrown on the next page while one turns */
+  .turn-shade {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(to right, rgba(70, 0, 0, 0.5), rgba(70, 0, 0, 0) 70%);
+  }
+
+  /* colour wipe, page 1 to page 2 (unchanged) */
+  #wipe { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
+  #wipe .layer {
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%;
+    height: 130%;
+    border-radius: 50% 50% 0 0 / 11% 11%  0 0;
+    transform: translateY(77%);
+    will-change: transform;
+  }
+
+  /* =========================================================
+     Responsive
+     ========================================================= */
+  @media (max-width: 760px) {
+    .gift .grid, .g-b .grid { grid-template-columns: 1fr; gap: 2.25rem; }
+    .gift .plate, .plate-b { justify-self: center; width: min(78%, 280px); }
+    .g-b .grid .copy { order: 2; }
+    .g-b .grid .plate { order: 1; }
+    .nav { justify-content: stretch; }
+    .nav .ribbon-btn { width: 100%; }
+    .seal-wrap { margin-left: 0; }
+    .g-b .numeral { bottom: 4rem; }
+  }
+  @media (max-width: 640px) {
+    .big21 { transform-origin: 0 100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .w, .big21, .seal-row, .ribbon-btn, .seal, .note { transition: none; }
+    .open-prompt svg { animation: none; }
+    .gift.live .bookmark, .gift.live .plate, .gift.live .bow, .gift.live .copy,
+    .end.live .bar { animation: none; }
+    .end .l1, .end .l2, .end .l3, .end .sign { opacity: 1; animation: none !important; }
+    .end-ribbon path { stroke-dashoffset: 0; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- =====================================================
+     PAGE 1: THE QUESTION
+     ===================================================== -->
+<main class="page active" id="p1">
+  <div class="inner">
+    <h1 id="question" tabindex="-1">Remind me, how many years older than me are you?</h1>
+    <div class="choices">
+      <div class="slot"><button class="choice" id="no" type="button">1 year</button></div>
+      <div class="slot"><button class="choice" id="yes" type="button">2 years</button></div>
+    </div>
+    <p class="hint" id="hint"></p>
+  </div>
+</main>
+
+<!-- =====================================================
+     PAGE 2: THE LETTER   (text is edited in CONFIG, below)
+     ===================================================== -->
+<main class="page" id="p2" aria-label="Birthday letter">
+  <div class="inner">
+    <div class="letter" id="letter">
+      <div class="paper" id="paper">
+        <svg class="bookmark" viewBox="0 0 40 120" aria-hidden="true">
+          <path d="M0 0H40V120L20 100L0 120Z" fill="#c1121f"/>
+          <path d="M20 0H40V120L20 100Z" fill="#780000" opacity=".2"/>
+          <path d="M6 0V104" stroke="#fdf0d5" stroke-opacity=".35" stroke-width="1" stroke-dasharray="3 3"/>
+        </svg>
+        <div class="creases" aria-hidden="true"></div>
+
+        <header class="letter-head">
+          <p class="big21" id="big21">21</p>
+          <h2 class="lead" id="lead"></h2>
+          <figure class="plate letter-photo" id="letterPhoto" hidden>
+            <div class="tape"></div>
+            <div class="frame"><img id="letterPhotoImg" alt="A photo of the two of us"></div>
+            <figcaption class="hand" id="letterPhotoCap"></figcaption>
+          </figure>
+        </header>
+
+        <div class="message" id="message" tabindex="-1"></div>
+
+        <div class="seal-row" id="sealRow">
+          <p class="seal-hint hand" id="noteHint" hidden>psst, tap the wavy underlined words</p>
+          <div class="seal-wrap">
+            <p class="seal-cap hand">lemme explain here.</p>
+            <svg class="seal-arrow" viewBox="0 0 38 22" aria-hidden="true"><path d="M2 12 C 14 2, 24 4, 33 11 M33 11 L26 6 M33 11 L25 15" fill="none" stroke="#003049" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <button class="seal" id="explain" type="button" aria-label="Explain the gifts"><span>EXPLAIN</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="band" id="band" aria-hidden="true"></div>
+      <div class="open-prompt" id="openPrompt" aria-hidden="true">
+        <svg viewBox="0 0 26 30" fill="none" stroke="#fdf0d5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13 L13 4 L22 13"/><path d="M4 25 L13 16 L22 25" opacity=".55"/></svg>
+        <p id="openPromptText">swipe up to open</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- =====================================================
+     PAGE 3: GIFT ONE   (edit the text freely)
+     ===================================================== -->
+<main class="page gift g-a" id="g1" aria-label="Gift one">
+  <svg class="bookmark" viewBox="0 0 56 190" aria-hidden="true">
+    <path d="M0 0H56V190L28 160L0 190Z" fill="#c1121f"/>
+    <path d="M28 0H56V190L28 160Z" fill="#780000" opacity=".2"/>
+    <path d="M8 0V172" stroke="#fdf0d5" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="4 4"/>
+  </svg>
+  <span class="numeral" aria-hidden="true">I</span>
+  <div class="inner">
+    <p class="chapter"><span class="rule"></span>CHAPTER I</p>
+    <div class="grid">
+      <!-- PHOTO: save a picture as photos/gift-1.jpg. If there is none, the drawing shows instead. -->
+      <figure class="plate plate-a">
+        <div class="tape"></div>
+        <div class="frame">
+          <img src="photos/gift-1.jpg" alt="Photo for the first gift" onerror="this.parentNode.classList.add('empty')">
+          <svg class="art" viewBox="0 0 200 250" aria-hidden="true">
+            <rect width="200" height="250" fill="#fdf0d5"/>
+            <g stroke="#780000" stroke-width="10" stroke-linecap="round" fill="none">
+              <path d="M52 60 C 60 130, 100 140, 100 200"/>
+              <path d="M148 60 C 140 130, 100 140, 100 200"/>
+            </g>
+            <circle cx="52" cy="58" r="9" fill="#780000"/>
+            <circle cx="148" cy="58" r="9" fill="#780000"/>
+            <g fill="#c1121f">
+              <path transform="translate(40 30) scale(1.1)" d="M0 -10 L2.5 -2.5 L10 0 L2.5 2.5 L0 10 L-2.5 2.5 L-10 0 L-2.5 -2.5Z"/>
+              <path transform="translate(160 36) scale(.8)" d="M0 -10 L2.5 -2.5 L10 0 L2.5 2.5 L0 10 L-2.5 2.5 L-10 0 L-2.5 -2.5Z"/>
+              <path transform="translate(100 24) scale(.6)" d="M0 -10 L2.5 -2.5 L10 0 L2.5 2.5 L0 10 L-2.5 2.5 L-10 0 L-2.5 -2.5Z"/>
+            </g>
+          </svg>
+        </div>
+        <figcaption class="hand">box no. 1</figcaption>
+      </figure>
+
+      <div class="copy">
+        <h2 class="title" id="g1title" tabindex="-1">Box No. 1</h2>
+        <div class="note-a">
+          <p>I told you you how the saying goes,</p>
+          <blockquote>“Be careful what you wish for”</blockquote>
+          <p>Why? Because it may just come true...</p>
+        </div>
+        <!-- REMINDER: edit this line if you like -->
+        <p class="cue">Before you click the next button, open Box No. 1 and have a look inside.</p>
+      </div>
+    </div>
+    <div class="nav"><button class="ribbon-btn" type="button" data-next="g2">NEXT GIFT</button></div>
+  </div>
+</main>
+
+<!-- =====================================================
+     PAGE 4: GIFT TWO   (edit the text freely)
+     ===================================================== -->
+<main class="page gift g-b" id="g2" aria-label="Gift two">
+  <span class="numeral" aria-hidden="true">II</span>
+  <div class="inner">
+    <p class="chapter">CHAPTER II<span class="rule"></span></p>
+    <div class="grid">
+      <div class="copy">
+        <h2 class="title" id="g2title" tabindex="-1">Box No. 2</h2>
+        <div class="note-b">
+          <p>I'm assuming that you are dying with laughter by now. Because I AM the funny one :)</p>
+          <p>This is just something I thought you would like and can use ( please dont replace me with the minifigure )</p>
+          <p>I know you like your bracelet stacks, and I think it really suits. </p>
+        </div>
+      </div>
+
+      <!-- PHOTO: save a picture as photos/gift-2.jpg. If there is none, the drawing shows instead. -->
+      <figure class="plate plate-b">
+        <div class="strand" aria-hidden="true"></div>
+        <svg class="bow" viewBox="0 0 104 70" aria-hidden="true">
+          <path d="M52 40 C 40 52, 38 62, 34 68 L 46 62 Z" fill="#9a0f1a"/>
+          <path d="M52 40 C 64 52, 66 62, 70 68 L 58 62 Z" fill="#9a0f1a"/>
+          <ellipse cx="30" cy="30" rx="26" ry="14" transform="rotate(-18 30 30)" fill="#c1121f"/>
+          <ellipse cx="74" cy="30" rx="26" ry="14" transform="rotate(18 74 30)" fill="#c1121f"/>
+          <ellipse cx="30" cy="30" rx="14" ry="6" transform="rotate(-18 30 30)" fill="#780000" opacity=".25"/>
+          <ellipse cx="74" cy="30" rx="14" ry="6" transform="rotate(18 74 30)" fill="#780000" opacity=".25"/>
+          <circle cx="52" cy="36" r="9" fill="#d8202e"/>
+        </svg>
+        <div class="frame">
+          <img src="photos/gift-2.jpg" alt="Photo for the second gift" onerror="this.parentNode.classList.add('empty')">
+          <svg class="art" viewBox="0 0 200 250" aria-hidden="true">
+            <rect width="200" height="250" fill="#fdf0d5"/>
+            <g fill="none" stroke-linecap="round" stroke-width="13" transform="translate(100 125)">
+              <circle r="70" stroke="#669bbc" stroke-dasharray="0 20.94"/>
+              <circle r="52" stroke="#c1121f" stroke-dasharray="0 20.42"/>
+              <circle r="34" stroke="#003049" stroke-dasharray="0 21.36"/>
+              <circle r="14" stroke="#780000" stroke-dasharray="0 14.6"/>
+            </g>
+          </svg>
+        </div>
+        <figcaption class="hand">box no. 2</figcaption>
+      </figure>
+    </div>
+    <div class="nav"><button class="ribbon-btn" type="button" data-next="end">FINISH</button></div>
+  </div>
+</main>
+
+<!--
+  =====================================================
+  WANT A THIRD GIFT? Copy the whole <main id="g2"> block above, paste it
+  here, and then:
+    1. Change id="g2" to id="g3" (and g2title to g3title).
+    2. Change CHAPTER II to CHAPTER III and the numeral II to III.
+    3. On the Gift Two page, change its button to:
+         <button class="ribbon-btn" type="button" data-next="g3">NEXT GIFT</button>
+       The new page keeps  data-next="end"  and the label FINISH.
+  =====================================================
+-->
+
+<!-- =====================================================
+     FINAL SCREEN
+     ===================================================== -->
+<main class="page end" id="end" aria-label="The end">
+  <div class="bar top"></div>
+  <div class="bar bottom"></div>
+  <svg class="end-ribbon" viewBox="0 0 1000 1000" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <path pathLength="1" d="M 930 -40 C 880 180, 1010 330, 930 520 S 850 860, 940 1050"/>
+  </svg>
+  <div class="inner">
+    <p class="l1 hand">That's everything.</p>
+    <p class="l2 hand">Now go on, open your presents.</p>
+    <p class="l3 hand">Happy 21st birthday, my love.</p>
+    <p class="sign hand" id="endSign"></p>
+  </div>
+</main>
+
+<div id="wipe" aria-hidden="true"></div>
+
+<script>
+/* ============================================================
+   EDIT THIS BLOCK: names, letter text, photo and margin notes.
+   Each string in "paragraphs" is one paragraph.
+   The gift pages are edited directly in the HTML above.
+   ============================================================ */
+const CONFIG = {
+  friend: "Aania",
+  me: ["Love","Varun"],
+  photo: "photos/us.jpg",          // put a picture at this path, or set to "" for none
+  photoCaption: "us",
+  annotations: [                   // words that get a wavy underline and a handwritten note
+    { word: "Aunty", note: "(yes, you. be proud)" },
+    { word: "basic", note: "(I tried my best, okay?)" }
+  ],
+  paragraphs: [
+    "HAPPY HAPPY BIRTHDAY!!",
+    "Twenty-first birthday, it's a big one. You're a proper Aunty now, old lady.",
+    "I thought, you know what, might as well do a little extra this time, put my CS skills to use.",
+    "I promise it will get better though, this is pretty basic",
+    "Anyways, I hope you have a great day and an even better year ahead!",
+    "Before you open anything, press the button below. I want you to open the gifts in a specific order."
+  ]
+};
+
+/* ---------------- helpers ---------------- */
+const $ = (id) => document.getElementById(id);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const p1 = $("p1"), p2 = $("p2");
+const yes = $("yes"), no = $("no"), hint = $("hint"), question = $("question");
+
+/* Colour wipe: layers rise one after another, then the new page appears
+   underneath the final layer (same colour), so there is no flash. */
+async function wipeTo(fromPage, toPage, colors) {
+  if (!reduceMotion) {
+    const host = $("wipe");
+    host.innerHTML = "";
+    const anims = colors.map((c, i) => {
+      const layer = document.createElement("div");
+      layer.className = "layer";
+      layer.style.background = c;
+      host.appendChild(layer);
+      return layer.animate(
+        [{ transform: "translateY(77%)" }, { transform: "translateY(-10%)" }],
+        { duration: 900, delay: i * 170, easing: "cubic-bezier(0.7, 0, 0.2, 1)", fill: "both" }
+      ).finished;
+    });
+    await Promise.all(anims);
+  }
+  fromPage.classList.remove("active");
+  toPage.classList.add("active");
+  toPage.scrollTop = 0;
+  $("wipe").innerHTML = "";
+}
+
+/* Journal page turn: the current page lifts from its left edge and swings
+   away, uncovering the next page underneath. */
+let turning = false;
+async function turnTo(from, to) {
+  if (turning) return;
+  turning = true;
+  to.classList.add("active", "live");   // entrance animations play while the page is uncovered
+  to.scrollTop = 0;
+  from.style.zIndex = 3;
+  to.style.zIndex = 1;
+  let anim = null, shade = null;
+  if (!reduceMotion) {
+    shade = document.createElement("div");
+    shade.className = "turn-shade";
+    document.body.appendChild(shade);
+    shade.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1300, easing: "ease-out", fill: "forwards" });
+    from.style.transformOrigin = "left center";
+    anim = from.animate(
+      [
+        { transform: "perspective(2200px) rotateY(0deg)", filter: "brightness(1)" },
+        { transform: "perspective(2200px) rotateY(-102deg)", filter: "brightness(0.7)" }
+      ],
+      { duration: 1300, easing: "cubic-bezier(0.6, 0.05, 0.25, 1)", fill: "forwards" }
+    );
+    await anim.finished;
+  }
+  from.classList.remove("active");
+  from.style.zIndex = "";
+  from.style.transformOrigin = "";
+  if (anim) anim.cancel();
+  to.style.zIndex = "";
+  if (shade) shade.remove();
+  const h = to.querySelector("h2");
+  if (h) h.focus({ preventScroll: true });
+  turning = false;
+}
+
+/* ---------------- Page 1: the button that runs away (unchanged) ---------------- */
+const taunts = [
+  { at: 1, text: "The button seems to be shy Aania." },
+  { at: 4, text: "Do the maths again Princess." },
+  { at: 7, text: "You are not going to catch it." },
+  { at: 10, text: "You may be a lil too slow for this" }
+];
+let dodges = 0;
+
+function dodge(px, py) {
+  const slot = no.parentElement;
+  const home = slot.getBoundingClientRect();
+  const w = home.width, h = home.height, m = 16;
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const pad = 24;
+  const avoid = [yes, question, hint].map((el) => {
+    const r = el.getBoundingClientRect();
+    return { l: r.left - pad, r: r.right + pad, t: r.top - pad, b: r.bottom + pad };
+  });
+
+  let best = null, bestScore = -Infinity;
+  for (let i = 0; i < 90; i++) {
+    const left = m + Math.random() * Math.max(vw - w - 2 * m, 0);
+    const top = m + Math.random() * Math.max(vh - h - 2 * m, 0);
+    const d = Math.hypot(left + w / 2 - px, top + h / 2 - py);
+    const hits = avoid.filter((a) => left < a.r && left + w > a.l && top < a.b && top + h > a.t).length;
+    const score = d - hits * 1000;
+    if (score > bestScore) { bestScore = score; best = { left, top }; }
+    if (hits === 0 && d >= 260) break;
+  }
+  no.style.transform = `translate(${best.left - home.left}px, ${best.top - home.top}px)`;
+
+  dodges++;
+  const t = [...taunts].reverse().find((x) => dodges >= x.at);
+  if (t) hint.textContent = t.text;
+}
+
+document.addEventListener("pointermove", (e) => {
+  if (!p1.classList.contains("active") || e.pointerType === "touch") return;
+  const r = no.getBoundingClientRect();
+  const dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right);
+  const dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom);
+  if (Math.hypot(dx, dy) < 110) dodge(e.clientX, e.clientY);
+});
+no.addEventListener("pointerdown", (e) => { e.preventDefault(); dodge(e.clientX, e.clientY); });
+no.addEventListener("click", (e) => {
+  e.preventDefault();
+  const r = no.getBoundingClientRect();
+  dodge(r.left + r.width / 2, r.top + r.height / 2);
+});
+no.addEventListener("focus", () => {          // keyboard users can't catch it either
+  const r = no.getBoundingClientRect();
+  dodge(r.left + r.width / 2, r.top + r.height / 2);
+  yes.focus();
+});
+window.addEventListener("resize", () => { no.style.transform = ""; });
+
+/* ---------------- Page 2: the letter ---------------- */
+const letter = $("letter"), paper = $("paper"), band = $("band");
+const message = $("message"), lead = $("lead"), big21 = $("big21");
+const sealRow = $("sealRow"), explain = $("explain");
+let words = [], wi = 0, timer = null, revealDone = false, opened = false, userScrolled = false;
+
+// Optional photo: only shows if the file exists
+if (CONFIG.photo) {
+  const probe = new Image();
+  probe.onload = () => {
+    $("letterPhotoImg").src = CONFIG.photo;
+    $("letterPhotoCap").textContent = CONFIG.photoCaption || "";
+    $("letterPhoto").hidden = false;
+  };
+  probe.src = CONFIG.photo;
+}
+
+function addWords(parent, text) {
+  const parts = text.split(" ");
+  parts.forEach((word, i) => {
+    const s = document.createElement("span");
+    s.className = "w";
+    s.textContent = word;
+    s.dataset.raw = word;
+    if (i === parts.length - 1) s.dataset.last = "1";
+    const key = word.replace(/[^\w']/g, "").toLowerCase();
+    const a = (CONFIG.annotations || []).find((x) => x.word.toLowerCase() === key);
+    if (a) {
+      s.classList.add("noted");
+      s.tabIndex = 0;
+      s.setAttribute("role", "button");
+      s.setAttribute("aria-expanded", "false");
+      const n = document.createElement("span");
+      n.className = "note";
+      n.textContent = a.note;
+      s.appendChild(n);
+    }
+    parent.appendChild(s);
+    if (i < parts.length - 1) parent.appendChild(document.createTextNode(" "));
+  });
+}
+
+function buildMessage() {
+  lead.innerHTML = "";
+  message.innerHTML = "";
+  addWords(lead, `Happy 21st, ${CONFIG.friend}.`);
+  CONFIG.paragraphs.forEach((t) => {
+    const p = document.createElement("p");
+    addWords(p, t);
+    message.appendChild(p);
+  });
+  const sign = document.createElement("p");
+  sign.className = "sign";
+  const lines = Array.isArray(CONFIG.me) ? CONFIG.me : [CONFIG.me];
+  lines.forEach((line, i) => {
+    addWords(sign, line);
+    if (i < lines.length - 1) sign.appendChild(document.createElement("br"));
+  });
+  message.appendChild(sign);
+  words = [...paper.querySelectorAll(".w")];
+  $("noteHint").hidden = !paper.querySelector(".noted");
+}
+
+/* handwritten notes: tap or hover on the wavy-underlined words */
+function closeNotes(except) {
+  paper.querySelectorAll(".noted.open").forEach((n) => {
+    if (n !== except) { n.classList.remove("open"); n.setAttribute("aria-expanded", "false"); }
+  });
+}
+function toggleNote(n) {
+  closeNotes(n);
+  const open = n.classList.toggle("open");
+  n.setAttribute("aria-expanded", String(open));
+  if (open) positionNote(n);
+}
+function positionNote(n) {
+  const note = n.querySelector(".note");
+  note.style.setProperty("--dx", "0px");
+  const r = note.getBoundingClientRect();
+  const margin = 12;
+  let dx = 0;
+  if (r.right > window.innerWidth - margin) dx = window.innerWidth - margin - r.right;
+  if (r.left < margin) dx = margin - r.left;
+  note.style.setProperty("--dx", dx + "px");
+}
+paper.addEventListener("click", (e) => { const n = e.target.closest(".noted"); if (n) toggleNote(n); });
+paper.addEventListener("keydown", (e) => {
+  const n = e.target.closest(".noted");
+  if (n && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggleNote(n); }
+});
+paper.addEventListener("pointerenter", (e) => {
+  const n = e.target.closest && e.target.closest(".noted");
+  if (n) positionNote(n);
+}, true);
+document.addEventListener("click", (e) => { if (!e.target.closest(".noted")) closeNotes(); });
+
+["wheel", "touchstart"].forEach((ev) => p2.addEventListener(ev, () => { userScrolled = true; }, { passive: true }));
+
+function follow(w) {
+  if (userScrolled) return;
+  const r = w.getBoundingClientRect();
+  const limit = p2.clientHeight - 110;
+  if (r.bottom > limit) p2.scrollBy({ top: r.bottom - limit + 40, behavior: reduceMotion ? "auto" : "smooth" });
+}
+
+function finishReveal() {
+  clearTimeout(timer);
+  revealDone = true;
+  words.forEach((w) => w.classList.add("in"));
+  big21.classList.add("in");
+  sealRow.classList.add("show");
+  explain.focus({ preventScroll: true });
+  setTimeout(() => sealRow.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" }), 250);
+}
+
+function stepReveal() {
+  if (revealDone) return;
+  if (wi >= words.length) { finishReveal(); return; }
+  const w = words[wi++];
+  w.classList.add("in");
+  follow(w);
+  let delay = 60;
+  if (/[.,!?]$/.test(w.dataset.raw)) delay = 280;
+  if (w.dataset.last) delay += 260;
+  timer = setTimeout(stepReveal, delay);
+}
+
+/* Stage 1: the folded letter, tied with ribbon, waits to be opened */
+const openPrompt = $("openPrompt");
+async function showFolded() {
+  const rect = paper.getBoundingClientRect();
+  const H = rect.height;
+  const cy = Math.min(Math.max(window.innerHeight / 2 - rect.top, 100), H - 100);
+  const half = 46;
+  const ctx = { H, cy, half };
+  ctx.clip = (h) => `inset(${cy - h}px 6% ${H - cy - h}px 6% round 3px)`;
+  paper.style.clipPath = ctx.clip(half);
+  band.style.display = "block";
+  band.style.top = cy - 70 + "px";
+
+  openPrompt.style.top = cy + half + 34 + "px";
+  $("openPromptText").textContent = window.matchMedia("(hover: none)").matches
+    ? "swipe up to open"
+    : "swipe up to open (drag, or scroll)";
+
+  await letter.animate(
+    [{ opacity: 0, transform: "translateY(36px) scale(0.96)" }, { opacity: 1, transform: "none" }],
+    { duration: 650, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "forwards" }
+  ).finished;
+  letter.style.opacity = "1";
+  letter.getAnimations().forEach((a) => a.cancel());
+
+  openPrompt.style.display = "flex";
+  openPrompt.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: 250, fill: "forwards" });
+  return ctx;
+}
+
+/* Waits for an upward swipe / drag / scroll (or Enter / arrow keys). Resolves with
+   how far the ribbon had been pulled. A plain tap just nudges the ribbon. */
+function waitForOpenGesture(ctx) {
+  return new Promise((resolve) => {
+    const THRESH = 90;
+    let startY = null, pid = null, dy = 0, done = false;
+    p2.classList.add("waiting");
+
+    const render = () => {
+      const p = Math.min(1, -dy / THRESH);
+      band.style.transform = `translateY(${dy}px)`;
+      paper.style.clipPath = ctx.clip(ctx.half + p * 26);
+    };
+    const finish = () => {
+      if (done) return;
+      done = true;
+      p2.removeEventListener("pointerdown", down);
+      p2.removeEventListener("pointermove", move);
+      p2.removeEventListener("pointerup", up);
+      p2.removeEventListener("pointercancel", up);
+      p2.removeEventListener("wheel", wheel);
+      document.removeEventListener("keydown", key);
+      p2.classList.remove("waiting");
+      resolve(dy);
+    };
+    const reset = (from) => {
+      band.animate(
+        [{ transform: `translateY(${from}px)` }, { transform: "translateY(0)" }],
+        { duration: 400, easing: "cubic-bezier(0.3, 1.5, 0.5, 1)" }
+      );
+      band.style.transform = "translateY(0)";
+      paper.style.clipPath = ctx.clip(ctx.half);
+    };
+    const nudge = () => band.animate(
+      [{ transform: "translateY(0)" }, { transform: "translateY(-16px)" }, { transform: "translateY(0)" }],
+      { duration: 450, easing: "ease-in-out" }
+    );
+
+    function down(e) {
+      if (done || (e.pointerType === "mouse" && e.button !== 0)) return;
+      startY = e.clientY; pid = e.pointerId;
+      try { p2.setPointerCapture(pid); } catch (_) {}
+    }
+    function move(e) {
+      if (startY === null || e.pointerId !== pid || done) return;
+      dy = Math.max(-THRESH * 2, Math.min(0, e.clientY - startY));
+      render();
+      if (-dy >= THRESH) finish();
+    }
+    function up(e) {
+      if (startY === null || e.pointerId !== pid || done) return;
+      startY = null;
+      if (-dy >= THRESH) { finish(); return; }
+      if (dy > -6) nudge(); else reset(dy);
+      dy = 0;
+    }
+    function wheel(e) { if (Math.abs(e.deltaY) > 20) finish(); }
+    function key(e) {
+      if (["Enter", " ", "ArrowUp", "ArrowDown"].includes(e.key)) { e.preventDefault(); finish(); }
+    }
+
+    p2.addEventListener("pointerdown", down);
+    p2.addEventListener("pointermove", move);
+    p2.addEventListener("pointerup", up);
+    p2.addEventListener("pointercancel", up);
+    p2.addEventListener("wheel", wheel, { passive: true });
+    document.addEventListener("keydown", key);
+  });
+}
+
+/* Stage 2: the ribbon slips off and the letter unfolds */
+async function openLetter(ctx, dy) {
+  openPrompt.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: "forwards" });
+  const unfoldFrom = paper.style.clipPath || ctx.clip(ctx.half);
+  const slip = band.animate(
+    [{ transform: `translateY(${dy}px)` }, { transform: `translateY(${-(ctx.cy + 240)}px)` }],
+    { duration: 700, easing: "cubic-bezier(0.5, 0, 0.9, 0.4)", fill: "forwards" }
+  );
+  await sleep(250);
+  await paper.animate(
+    [{ clipPath: unfoldFrom }, { clipPath: "inset(0px 0% 0px 0% round 3px)" }],
+    { duration: 1100, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "forwards" }
+  ).finished;
+  paper.style.clipPath = "none";
+  paper.getAnimations().forEach((a) => a.cancel());
+  slip.cancel();
+  band.style.display = "none";
+  band.style.transform = "";
+  openPrompt.getAnimations().forEach((a) => a.cancel());
+  openPrompt.style.display = "none";
+}
+
+async function startPage2() {
+  buildMessage();
+  revealDone = false; wi = 0; userScrolled = false;
+  await wipeTo(p1, p2, ["#669bbc", "#fdf0d5", "#c1121f", "#780000"]);
+  if (reduceMotion) { letter.style.opacity = "1"; opened = true; finishReveal(); return; }
+  p2.style.overflowY = "hidden";            // no scrolling until the letter is open
+  const ctx = await showFolded();
+  const pulled = await waitForOpenGesture(ctx);
+  await openLetter(ctx, pulled);
+  p2.style.overflowY = "";
+  opened = true;
+  if (revealDone) return;
+  big21.classList.add("in");
+  timer = setTimeout(stepReveal, 650);
+}
+
+yes.addEventListener("click", startPage2, { once: true });
+
+// Tap anywhere on the letter to skip the typing effect
+p2.addEventListener("click", (e) => {
+  if (opened && !revealDone && !e.target.closest("#explain")) finishReveal();
+});
+
+/* ---------------- Page 2 to the gift chapters, and onward ---------------- */
+explain.addEventListener("click", () => turnTo(p2, $("g1")), { once: true });
+
+document.querySelectorAll("[data-next]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const from = btn.closest(".page");
+    const to = $(btn.dataset.next);
+    if (!to) return;
+    btn.disabled = true;
+    turnTo(from, to);
+  }, { once: true });
+});
+
+/* ---------------- Final screen sign-off ---------------- */
+(function () {
+  const lines = Array.isArray(CONFIG.me) ? CONFIG.me : [CONFIG.me];
+  const sign = $("endSign");
+  lines.forEach((line, i) => {
+    sign.appendChild(document.createTextNode(line));
+    if (i < lines.length - 1) sign.appendChild(document.createElement("br"));
+  });
+})();
+</script>
+</body>
+</html>
