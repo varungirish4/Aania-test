@@ -1046,7 +1046,8 @@ function buildMessage() {
   });
   message.appendChild(sign);
   words = [...paper.querySelectorAll(".w")];
-  $("noteHint").hidden = !paper.querySelector(".noted");
+  const nh = $("noteHint");
+  if (nh) nh.hidden = !paper.querySelector(".noted");
 }
 
 /* handwritten notes: tap or hover on the wavy-underlined words */
